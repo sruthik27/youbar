@@ -528,6 +528,11 @@ function registerIPC(playerWin, panelWin) {
     ipcMain.on('open-url', (_event, url) => {
       shell.openExternal(url);
     });
+
+    ipcMain.on('show-player', () => {
+      playerWin.show();
+      playerWin.focus();
+    });
   }
 
   module.exports = { registerIPC, makeControlJS };

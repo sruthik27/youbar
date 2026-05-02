@@ -33,4 +33,7 @@ contextBridge.exposeInMainWorld('ytm', {
 
   // ── Open in browser ──
   openUrl: (url) => ipcRenderer.send('open-url', url),
+
+  // ── Show player window (for sign-in) ──
+  showPlayer: () => ipcRenderer.send('show-player'),
 });

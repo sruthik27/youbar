@@ -244,7 +244,7 @@ prevBtn.addEventListener('click',    () => window.ytm.control('prev'));
 shuffleBtn.addEventListener('click', () => window.ytm.control('shuffle'));
 repeatBtn.addEventListener('click',  () => window.ytm.control('repeat'));
 likeBtn.addEventListener('click',    () => window.ytm.control('like'));
-signInBtn.addEventListener('click',  () => window.ytm.openUrl('https://music.youtube.com'));
+signInBtn.addEventListener('click',  () => window.ytm.showPlayer());
 checkStatusBtn.addEventListener('click', () => {
   checkStatusBtn.textContent = 'Checking…';
   window.ytm.requestState();
