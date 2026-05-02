@@ -1,0 +1,23 @@
+{
+  "name": "youbar",
+  "version": "1.0.0",
+  "description": "YouTube Music in your Mac menu bar",
+  "main": "src/main/index.js",
+  "author": "sruthiki",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "NODE_ENV=development electron . --remote-debugging-port=9222",
+    "build": "electron-builder --mac",
+    "build:dmg": "electron-builder --mac dmg"
+  },
+  "dependencies": {
+    "electron-store": "^8.2.0"
+  },
+  "devDependencies": {
+    "electron": "^30.5.1",
+    "electron-builder": "^24.0.0",
+    "jsdom": "^29.0.2",
+    "puppeteer-core": "^24.40.0"
+  }
+}

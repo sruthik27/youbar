@@ -1,0 +1,24 @@
+appId: com.sruthiki.youbar
+productName: youbar
+copyright: Copyright © 2026
+
+mac:
+  category: public.app-category.music
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+  icon: assets/icon.icns
+  darkModeSupport: true
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.inherit.plist
+
+dmg:
+  title: youbar
+
+files:
+  - src/**/*
+  - assets/**/*
+
+asar: true

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>youbar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="panel" id="panel">
+
+  <!-- Dynamic art tint backdrop -->
+  <div class="panel-tint" id="panelTint"></div>
+
+  <!-- ── Tab Bar (top) ───────────────────────────────────────────────── -->
+  <div class="tabs" id="tabsRow">
+    <button class="tab active" data-view="now" id="tabNow">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/>
+      </svg>Now
+    </button>
+    <button class="tab" data-view="queue" id="tabQueue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+        <circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/>
+      </svg>Queue
+    </button>
+    <button class="tab" data-view="liked" id="tabLiked">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+      </svg>Liked
+    </button>
+    <button class="tab" data-view="search" id="tabSearch">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>Search
+    </button>
+    <span class="conn-dot" title="Connected"></span>
+  </div>
+
+  <!-- ── Body (views) ────────────────────────────────────────────────── -->
+  <div class="body">
+
+    <!-- ── Now Playing ────────────────────────────────────────────── -->
+    <div class="view view-now active" id="viewNow">
+      <div class="hero" id="heroBlock">
+        <div class="art-wrap">
+          <div class="art-holder" id="artHolder"></div>
+          <img id="albumArt" alt="" />
+        </div>
+        <div class="hero-meta">
+          <div class="caption">Now Playing</div>
+          <div class="track-title" id="trackTitle">Not Playing</div>
+          <div class="track-artist" id="trackArtist">Select a song to start</div>
+          <div class="hero-actions">
+            <button id="likeBtn" class="icon-btn like-btn" title="Like">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-block">
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-thumb" id="progressThumb"></div>
+          <input type="range" id="scrubber" class="range-overlay" min="0" max="100" value="0" step="0.1" />
+        </div>
+        <div class="time-row mono">
+          <span id="currentTime">0:00</span>
+          <span id="totalTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="shuffleBtn" class="icon-btn toggle-btn" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+        </button>
+        <button id="prevBtn" class="icon-btn nav-btn" title="Previous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="19 4 8 12 19 20 19 4" fill="currentColor" stroke="none"/>
+            <rect x="5" y="4" width="2" height="16" fill="currentColor" stroke="none" rx="1"/>
+          </svg>
+        </button>
+        <button id="playBtn" class="play-btn" title="Play / Pause">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" fill="currentColor" style="display:none">
+            <rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>
+          </svg>
+        </button>
+        <button id="nextBtn" class="icon-btn nav-btn" title="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="5 4 16 12 5 20 5 4" fill="currentColor" stroke="none"/>
+            <rect x="17" y="4" width="2" height="16" fill="currentColor" stroke="none" rx="1"/>
+          </svg>
+        </button>
+        <button id="repeatBtn" class="icon-btn toggle-btn" title="Repeat">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <span class="repeat-badge mono" id="repeatBadge">1</span>
+        </button>
+      </div>
+
+      <div class="vol-row">
+        <button id="muteBtn" class="icon-btn mute-btn" title="Mute / Unmute">
+          <svg id="volIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="muteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>
+            <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+        <div class="vol-track" id="volTrack">
+          <div class="vol-fill" id="volFill"></div>
+          <div class="vol-thumb" id="volThumb"></div>
+          <input type="range" id="volSlider" class="range-overlay" min="0" max="100" value="80" step="1" />
+        </div>
+        <span id="volLabel" class="vol-label mono">80</span>
+      </div>
+
+    </div><!-- /#viewNow -->
+
+    <!-- ── Queue ──────────────────────────────────────────────────── -->
+    <div class="view view-list" id="viewQueue">
+      <div class="list-header">
+        <span class="list-title-label" id="queueTitle">Up Next</span>
+        <button id="refreshQueue" class="icon-btn small-btn" title="Refresh queue">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15A9 9 0 0 1 5.64 18.36L1 14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="scrollable-list" id="queueList">
+        <div class="list-empty" id="queueEmpty">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+              <circle cx="4" cy="6" r="1.2" fill="currentColor"/><circle cx="4" cy="12" r="1.2" fill="currentColor"/><circle cx="4" cy="18" r="1.2" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="empty-title">No queue</div>
+          <div class="empty-body">Play a song first to start a queue.</div>
+        </div>
+      </div>
+    </div><!-- /#viewQueue -->
+
+    <!-- ── Liked ──────────────────────────────────────────────────── -->
+    <div class="view view-list" id="viewLiked">
+      <div class="list-header">
+        <span class="list-title-label" id="likedTitle">Liked Songs</span>
+        <button id="refreshLibrary" class="icon-btn small-btn" title="Refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10"/><path d="M20.49 15A9 9 0 0 1 5.64 18.36L1 14"/>
+          </svg>
+        </button>
+      </div>
+      <div class="scrollable-list" id="libraryList">
+        <div class="list-empty" id="libraryEmpty">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <div class="empty-title">Loading liked songs…</div>
+          <div class="empty-body">Tap the heart on any track to save it here.</div>
+        </div>
+      </div>
+    </div><!-- /#viewLiked -->
+
+    <!-- ── Search ─────────────────────────────────────────────────── -->
+    <div class="view view-search" id="viewSearch">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="Search YouTube Music" autocomplete="off" spellcheck="false"/>
+        <div id="searchSpinner" class="spinner" style="display:none"></div>
+        <button id="searchClear" class="search-clear" style="display:none" title="Clear search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="scrollable-list" id="searchList">
+        <div class="search-suggest" id="searchSuggest">
+          <div class="caption">Try searching for</div>
+          <div class="chips">
+            <button class="chip" data-q="lofi">lofi</button>
+            <button class="chip" data-q="jazz">jazz</button>
+            <button class="chip" data-q="indie">indie</button>
+            <button class="chip" data-q="ambient">ambient</button>
+            <button class="chip" data-q="80s">80s</button>
+          </div>
+        </div>
+        <div class="list-empty" id="searchEmpty" style="display:none">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <div class="empty-title">No results</div>
+          <div class="empty-body" id="searchEmptyBody">Try a different query.</div>
+        </div>
+      </div>
+    </div><!-- /#viewSearch -->
+
+    <!-- ── Sign In ────────────────────────────────────────────────── -->
+    <div class="view view-signin" id="viewSignIn">
+      <div class="signin-glow signin-glow-1"></div>
+      <div class="signin-glow signin-glow-2"></div>
+      <div class="signin-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+      <h2 class="signin-title">Welcome to YouBar</h2>
+      <p class="signin-text">Control YouTube Music from your menu bar. Sign in to your Google account to get started.</p>
+      <button id="signInBtn" class="primary-btn signin-btn">Sign in with Google</button>
+      <button id="checkStatusBtn" class="secondary-link">Re-check status</button>
+    </div><!-- /#viewSignIn -->
+
+  </div><!-- /.body -->
+
+</div><!-- /.panel -->
+<script src="panel.js"></script>
+</body>
+</html>

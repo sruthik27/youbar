@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Debug / scratch / test files (development only)
+scratch*.js
+debug*.js
+diagnose*.js
+inspect*.js
+check_*.js
+parse_*.js
+test*.js
+test-*.js
+*_dump.*
+*_debug.*
+search_dom_dump.html
+search_url.txt
+debug_ytm.html
+ytm_dump.html
+library_dump.*
+chrome.log
+youbar.log
+electron.log
+state*.png
+ytm_debug_search.png
+
+# Scratch data
+scratch_*.json
+*_data.json
+youbar_plan.md
+
+# Gemini / AI tooling
+.gemini/
+scratch_plan.txt
