@@ -28,7 +28,7 @@ function createPanelWindow() {
   });
 
   panelWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-  panelWin.setAlwaysOnTop(true, 'floating', 1);
+  panelWin.setAlwaysOnTop(true, 'pop-up-menu');
 
   panelWin.loadFile(path.join(__dirname, '../panel/index.html'))
     .then(() => console.log('[Panel] index.html loaded'))

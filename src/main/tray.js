@@ -82,6 +82,8 @@ function togglePanel(panelWin, trayBounds) {
   posY = Math.max(workArea.y, Math.min(posY, workArea.y + workArea.height - panelHeight));
 
   panelWin.setPosition(posX, posY, false);
+  panelWin.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+  panelWin.setAlwaysOnTop(true, 'pop-up-menu');
   panelWin.show();
   panelWin.focus();
 
