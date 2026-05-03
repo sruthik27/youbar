@@ -450,19 +450,11 @@ function registerIPC(playerWin, panelWin) {
         const item = currentSearchResults[index];
         if (!item || !item.url) return;
         
-        console.log('[Queue] Playing search result (using native YTM queue)');
+        console.log('[Queue] Playing search result:', item.title);
         
-        // Use SPA navigation instead of hard reload
-        const playPath = item.url.replace('https://music.youtube.com', '');
-        await playerWin.webContents.executeJavaScript(`
-          (function() {
-            var a = document.createElement('a');
-            a.href = ${JSON.stringify(playPath)};
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-          })();
-        `);
+        // Use direct URL load — the SPA anchor trick fails when already
+        // on a /watch page because YTM's router ignores same-route navigations.
+        await playerWin.webContents.loadURL(item.url);
       } catch (_) {}
     });
 
@@ -507,21 +499,13 @@ function registerIPC(playerWin, panelWin) {
         console.log('[Queue] Playing library item index', index, ':', item.title);
         
         // Append &list=LM to natively use Liked Songs as the active queue
-        let playPath = item.url.replace('https://music.youtube.com', '');
-        if (!playPath.includes('list=')) {
-          playPath += playPath.includes('?') ? '&list=LM' : '?list=LM';
+        let playUrl = item.url;
+        if (!playUrl.includes('list=')) {
+          playUrl += playUrl.includes('?') ? '&list=LM' : '?list=LM';
         }
         
-        // Use SPA navigation instead of hard reload
-        await playerWin.webContents.executeJavaScript(`
-          (function() {
-            var a = document.createElement('a');
-            a.href = ${JSON.stringify(playPath)};
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-          })();
-        `);
+        // Use direct URL load — SPA anchor trick fails when already on a /watch page
+        await playerWin.webContents.loadURL(playUrl);
       } catch (_) {}
     });
 
